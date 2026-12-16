@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ckxaqrfi4dcp2"]
+
+[ext_resource type="Script" uid="uid://dichbs8k24mbl" path="res://scripts/character_body_2d.gd" id="1_g2brh"]
+[ext_resource type="Texture2D" uid="uid://c5jvf5w2n27cy" path="res://assets/sleigh.png" id="2_g2brh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn4c7"]
+atlas = ExtResource("2_g2brh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jldbs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn4c7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jldbs"]
+size = Vector2(61, 47.5)
+
+[node name="player" type="CharacterBody2D" unique_id=1739374854]
+scale = Vector2(2, 2)
+motion_mode = 1
+script = ExtResource("1_g2brh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1071544552]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jldbs")
+frame_progress = 0.37398154
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=366016211]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_jldbs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=210875765]
+offset = Vector2(300, 0)
+zoom = Vector2(0.5, 0.6)
+limit_top = 0
+limit_bottom = 640

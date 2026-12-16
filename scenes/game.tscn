@@ -1,0 +1,118 @@
+[gd_scene format=4 uid="uid://c20n30q42vs6u"]
+
+[ext_resource type="Script" uid="uid://di6khn705u4mg" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://ckxaqrfi4dcp2" path="res://scenes/character_body_2d.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://bpx6c00n6smn2" path="res://assets/sidewalk.png" id="2_gee14"]
+[ext_resource type="Texture2D" uid="uid://cf4m6l7y3qxt6" path="res://assets/house.png" id="3_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://c82ae0q47v20p" path="res://icon.svg" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://mcovcnf2rmlv" path="res://scenes/pair.tscn" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://dmhj4apgeo0ud" path="res://assets/hills.png" id="4_vtaks"]
+[ext_resource type="Texture2D" uid="uid://glj74bs4mv1a" path="res://assets/sky.png" id="6_kvpfn"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvuet"]
+texture = ExtResource("3_0tnpc")
+0:0/size_in_atlas = Vector2i(4, 4)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jldbs"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_kvuet")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dinhu"]
+texture = ExtResource("2_gee14")
+0:1/size_in_atlas = Vector2i(4, 2)
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4rgyj"]
+sources/0 = SubResource("TileSetAtlasSource_dinhu")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trtic"]
+texture = ExtResource("4_vtaks")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
+texture = ExtResource("3_lbhrr")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ir15t"]
+texture = ExtResource("3_0tnpc")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ca42v"]
+texture = ExtResource("6_kvpfn")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rysoc"]
+texture = ExtResource("2_gee14")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2wmxi"]
+tile_size = Vector2i(64, 64)
+sources/1 = SubResource("TileSetAtlasSource_yqjtg")
+sources/0 = SubResource("TileSetAtlasSource_trtic")
+sources/2 = SubResource("TileSetAtlasSource_ir15t")
+sources/3 = SubResource("TileSetAtlasSource_ca42v")
+sources/4 = SubResource("TileSetAtlasSource_rysoc")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jldbs"]
+distance = -862.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yqjtg"]
+
+[node name="game" type="Node2D" unique_id=763799602]
+script = ExtResource("1_lnu2h")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=401410176]
+repeat_size = Vector2(1152, 0)
+repeat_times = 5
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="Parallax2D" unique_id=1202050218]
+texture_filter = 1
+scale = Vector2(5, 5)
+tile_set = SubResource("TileSet_jldbs")
+
+[node name="TileMapLayer3" type="TileMapLayer" parent="Parallax2D" unique_id=1131675200]
+light_mask = 3
+texture_filter = 1
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray("AAAPAAoAAAAAAAEAAAAOAAoAAAAAAAEAAAANAAoAAAAAAAEAAAAMAAoAAAAAAAEAAAALAAoAAAAAAAEAAAAKAAoAAAAAAAEAAAAJAAoAAAAAAAEAAAAIAAoAAAAAAAEAAAAHAAoAAAAAAAEAAAAGAAoAAAAAAAEAAAAFAAoAAAAAAAEAAAAEAAoAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_4rgyj")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1602789523]
+visibility_layer = 512
+texture_filter = 1
+scale = Vector2(4.3, 4.3)
+tile_map_data = PackedByteArray("AAD8/wEAAwAAAAAAAAD9/wEAAwAAAAAAAAD+/wEAAwAAAAAAAAD//wEAAwAAAAAAAAAAAAEAAwAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAD8/wAAAwAAAAAAAAD9/wAAAwAAAAAAAAD+/wAAAwAAAAAAAAD//wAAAwAAAAAAAAAAAAAAAwAAAAAAAAD9////AwAAAAAAAAD+////AwAAAAAAAAD/////AwAAAAAAAAAAAP//AwAAAAAAAAABAP//AwAAAAAAAAA=")
+tile_set = SubResource("TileSet_2wmxi")
+
+[node name="player" parent="." unique_id=1739374854 instance=ExtResource("1_uwrxv")]
+position = Vector2(0, 320)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1926562153]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1901787191]
+shape = SubResource("WorldBoundaryShape2D_jldbs")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1437216730]
+position = Vector2(-5, -209)
+rotation = -3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=937512315]
+shape = SubResource("WorldBoundaryShape2D_yqjtg")
+
+[node name="pair" parent="." unique_id=1093935363 instance=ExtResource("4_lbhrr")]
+position = Vector2(671, 533)
+
+[node name="pair2" parent="." unique_id=320822977 instance=ExtResource("4_lbhrr")]
+position = Vector2(2025, 560)
+
+[node name="pair3" parent="." unique_id=177415414 instance=ExtResource("4_lbhrr")]
+position = Vector2(2700, 473)

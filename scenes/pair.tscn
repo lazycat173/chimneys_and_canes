@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://mcovcnf2rmlv"]
+
+[ext_resource type="Script" uid="uid://cg8opkv5ywruu" path="res://node_2d.gd" id="1_l2747"]
+[ext_resource type="Texture2D" uid="uid://c7jbgb5k0u4m8" path="res://assets/candycanelong.png" id="2_l2747"]
+[ext_resource type="Texture2D" uid="uid://ck84eon7ufmo1" path="res://assets/chimneylong.png" id="3_l2747"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jldbs"]
+size = Vector2(17.800001, 87.025024)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfo75"]
+size = Vector2(83, 824)
+
+[node name="pair" type="Node2D" unique_id=1093935363]
+script = ExtResource("1_l2747")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=295072367]
+texture_filter = 1
+position = Vector2(-62.000004, -660)
+scale = Vector2(5, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1343757637]
+position = Vector2(1.9000015, -16.112495)
+scale = Vector2(0.9999998, 0.99999976)
+shape = SubResource("RectangleShape2D_jldbs")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1751128617]
+position = Vector2(9.8, -30.25)
+texture = ExtResource("2_l2747")
+
+[node name="chimney" type="StaticBody2D" parent="." unique_id=356967484]
+position = Vector2(0, 73)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chimney" unique_id=181572969]
+position = Vector2(-52.5, 289)
+shape = SubResource("RectangleShape2D_tfo75")
+
+[node name="Sprite2D2" type="Sprite2D" parent="chimney" unique_id=419183636]
+texture_filter = 1
+position = Vector2(-57.000004, 267)
+scale = Vector2(5.046875, 6.734375)
+texture = ExtResource("3_l2747")

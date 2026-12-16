@@ -1,0 +1,74 @@
+[gd_scene format=4 uid="uid://ckvgoaqyqydvs"]
+
+[ext_resource type="Texture2D" uid="uid://glj74bs4mv1a" path="res://assets/sky.png" id="1_5mbse"]
+[ext_resource type="Script" uid="uid://4l2eo4twnpla" path="res://scenes/button.gd" id="2_natt5"]
+[ext_resource type="Script" uid="uid://b427t84pwl5a1" path="res://scenes/button_2.gd" id="3_r3g3c"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_natt5"]
+texture = ExtResource("1_5mbse")
+0:0/size_in_atlas = Vector2i(4, 4)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jldbs"]
+sources/0 = SubResource("TileSetAtlasSource_natt5")
+
+[node name="Control" type="Control" unique_id=1170219145]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1744600296]
+texture_filter = 1
+scale = Vector2(10, 10)
+tile_map_data = PackedByteArray("AAABAP7/AAAAAAAAAAABAAIAAAAAAAAAAAD9/wIAAAAAAAAAAAD9//7/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAAIAAAAAAAAAAAAJAP7/AAAAAAAAAAAJAAIAAAAAAAAAAAAJAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAABAAYAAAAAAAAAAAD9/wYAAAAAAAAAAAAJAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAABAPr/AAAAAAAAAAD9//r/AAAAAAAAAAD5//r/AAAAAAAAAAD5//7/AAAAAAAAAAD5/wIAAAAAAAAAAAD5/wYAAAAAAAAAAAD1//r/AAAAAAAAAAD1//7/AAAAAAAAAAD1/wIAAAAAAAAAAAD1/wYAAAAAAAAAAAAJAPb/AAAAAAAAAAAFAPb/AAAAAAAAAAABAPb/AAAAAAAAAAD9//b/AAAAAAAAAAD5//b/AAAAAAAAAAD1//b/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_jldbs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=343319470]
+texture_filter = 1
+layout_mode = 0
+offset_left = -725.0
+offset_top = -1134.0
+offset_right = 761.0
+offset_bottom = -898.0
+theme_override_font_sizes/normal_font_size = 162
+text = "chimney's & cane's"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=713184098]
+texture_filter = 1
+layout_mode = 0
+offset_left = -681.0
+offset_top = -920.0
+offset_right = 805.0
+offset_bottom = -684.0
+theme_override_font_sizes/normal_font_size = 64
+text = "a game by lazycat168"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1268804316]
+position = Vector2(31, -659)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Button" type="Button" parent="." unique_id=1934418171]
+layout_mode = 0
+offset_left = -184.0
+offset_top = -715.0
+offset_right = 148.0
+offset_bottom = -547.0
+theme_override_font_sizes/font_size = 64
+text = "play"
+script = ExtResource("2_natt5")
+
+[node name="Button2" type="Button" parent="." unique_id=403446320]
+layout_mode = 0
+offset_left = -137.0
+offset_top = -517.0
+offset_right = 101.0
+offset_bottom = -389.0
+theme_override_font_sizes/font_size = 64
+text = "quit"
+script = ExtResource("3_r3g3c")
+
+[connection signal="button_up" from="Button" to="Button" method="_on_button_up"]
+[connection signal="button_up" from="Button2" to="Button" method="_on_button_2_button_up"]
